@@ -1,3 +1,4 @@
+
 .game-shop-app {
   font-family: "Segoe UI", Arial, sans-serif;
   background: #050505;
@@ -60,7 +61,8 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .game-shop-app .game-categories button.active,
@@ -119,13 +121,15 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
   text-align: left;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .game-shop-app .game-card:hover {
   transform: scale(1.03);
   border-color: #ff1744;
-  box-shadow: 0 0 18px rgba(255, 23, 68, 0.28), 0 12px 24px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 18px rgba(255, 23, 68, 0.28),
+    0 12px 24px rgba(0, 0, 0, 0.75);
 }
 
 .game-shop-app .gz-card-media {
@@ -238,13 +242,13 @@
 }
 
 .game-shop-app .gz-price-free {
-  color: #4ade80 ;
+  color: #4ade80;
 }
 
 .game-shop-app .gz-price-upcoming {
-  color: #fbbf24 ;
-  font-size: 13.5px ;
-  font-weight: 600 ;
+  color: #fbbf24;
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
 .game-shop-app .gz-card-actions {
@@ -258,17 +262,17 @@
 }
 
 .game-shop-app .gz-details-btn {
-  background: #16161e ;
-  color: #f3f4f6 ;
-  border: 1px solid rgba(255, 255, 255, 0.16) ;
-  padding: 10px 12px ;
+  background: #16161e;
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 10px 12px;
   font-size: 13px;
 }
 
 .game-shop-app .gz-details-btn:hover {
-  border-color: #ff1744 ;
-  color: #ff4d6d ;
-  background: #1d1d26 ;
+  border-color: #ff1744;
+  color: #ff4d6d;
+  background: #1d1d26;
 }
 
 .game-shop-app .gz-empty-state {
@@ -282,8 +286,8 @@
 
 .game-shop-app .gz-reset-btn {
   margin-top: 12px;
-  background: #ff1744 ;
-  color: #ffffff ;
+  background: #ff1744;
+  color: #ffffff;
 }
 
 /* Quick Details Modal */
@@ -313,13 +317,13 @@
   position: absolute;
   top: 10px;
   right: 12px;
-  background: rgba(0, 0, 0, 0.75) ;
-  color: #ffffff ;
-  border: 1px solid rgba(255, 255, 255, 0.2) ;
-  border-radius: 999px !;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
   width: 32px;
   height: 32px;
-  padding: 0 ;
+  padding: 0;
   font-size: 14px;
 }
 
@@ -341,7 +345,7 @@
 }
 
 .game-shop-app .gz-modal-desc {
-  color: #d1d5db ;
+  color: #d1d5db;
   font-size: 13.5px;
   line-height: 1.55;
   margin-bottom: 16px;
@@ -546,8 +550,8 @@ body,
 main,
 section,
 footer {
-  background-color: #050505 ;
-  margin-top: 0 ;
+  background-color: #050505;
+  margin-top: 0;
 }
 
 #about,
@@ -555,7 +559,7 @@ footer {
 #about + section,
 #about + footer,
 footer {
-  margin-top: 0 ;
-  padding-top: 0 ;
-  border-top: none ;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }

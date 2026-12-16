@@ -1,0 +1,170 @@
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #120004;
+}
+
+.auth-page {
+    background-color: #120004;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+/* பேஜ் ஓப்பன் ஆகும்போது / மாறும்போது மட்டும் ஒருமுறை Zoom ஆகி வரும் (அதே பேஜ்ல zoom-in/out ஆகாது) */
+.bg-image-layer {
+    position: absolute;
+    inset: -20px;
+    background-image: url('./assets/log.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+    will-change: transform, opacity;
+    animation: bgEntranceOnce 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bgEntranceOnce {
+    0% {
+        opacity: 0.2;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Curved Glow Layer - Subtle Glow + Light Zoom */
+.bg-glow-layer {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 72% 45%, rgba(255, 23, 68, 0.28), transparent 55%),
+                radial-gradient(circle at 25% 50%, rgba(255, 23, 68, 0.18), transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, opacity;
+    animation: curveGlowZoom 4s ease-in-out infinite alternate;
+}
+
+@keyframes curveGlowZoom {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.03);
+        opacity: 1;
+    }
+}
+
+.flower-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    color: rgba(255, 190, 205, 0.6);
+    font-size: 18px;
+    text-shadow: 0 0 8px rgba(255, 23, 68, 0.55);
+    opacity: 0;
+    animation: petalFloat 5.5s linear infinite;
+}
+
+.p1 { left: 12%; font-size: 16px; animation-delay: 0.25s; }
+.p2 { left: 32%; font-size: 20px; animation-delay: 0.90s; }
+.p3 { left: 55%; font-size: 15px; animation-delay: 0.50s; }
+.p4 { left: 74%; font-size: 22px; animation-delay: 1.20s; }
+.p5 { left: 88%; font-size: 17px; animation-delay: 0.70s; }
+
+@keyframes petalFloat {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.8);
+    }
+    15% {
+        opacity: 0.75;
+    }
+    85% {
+        opacity: 0.65;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(15px, 95vh, 0) rotate(220deg) scale(1);
+    }
+}
+
+.auth-form-container {
+    position: relative;
+    z-index: 3;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 23, 68, 0.35);
+    background: rgba(18, 0, 4, 0.35);
+    box-shadow: 0 0 18px rgba(255, 23, 68, 0.28);
+    transition: transform 0.22s ease-out, box-shadow 0.22s ease-out, border-color 0.22s ease-out;
+}
+
+.auth-form-container:hover {
+    transform: translateX(-200px) scale(1.02) !important;
+    border-color: rgba(255, 23, 68, 0.75);
+    box-shadow: 0 0 26px rgba(255, 23, 68, 0.55);
+}
+
+.stagger-item {
+    opacity: 0;
+    animation: boxAppearSmooth 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stagger-1 { animation-delay: 0.12s; }
+.stagger-2 { animation-delay: 0.18s; }
+.stagger-3 { animation-delay: 0.24s; }
+.stagger-4 { animation-delay: 0.30s; }
+.stagger-5 { animation-delay: 0.36s; }
+.stagger-6 { animation-delay: 0.42s; }
+
+@keyframes boxAppearSmooth {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.zoom-box {
+    border-radius: 10px !important;
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+.zoom-box:hover,
+.zoom-box:focus {
+    transform: scale(1.04);
+    border-color: #ff1744 !important;
+    box-shadow: 0 0 14px rgba(255, 23, 68, 0.65);
+    outline: none;
+}
+
+.zoom-btn {
+    border-radius: 10px !important;
+    transition: transform 0.16s ease-out, background-color 0.16s ease-out, box-shadow 0.16s ease-out;
+}
+
+.zoom-btn:hover {
+    transform: scale(1.06);
+    background-color: #ff1744 !important;
+    box-shadow: 0 0 18px rgba(255, 23, 68, 0.85);
+}

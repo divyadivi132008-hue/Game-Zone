@@ -1,0 +1,561 @@
+.game-shop-app {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #050505;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.game-shop-app .games-section,
+.game-shop-app .game-cart-section,
+.game-shop-app .game-checkout-section,
+.game-shop-app .game-success-section {
+  padding: 45px 5%;
+  background: #050505;
+  color: #ffffff;
+  scroll-margin-top: 75px;
+}
+
+.game-shop-app .games-section {
+  text-align: center;
+}
+
+.game-shop-app .games-section h1,
+.game-shop-app .games-section h2 {
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.game-shop-app .games-section p {
+  color: #cccccc;
+}
+
+/* Same-line Left Categories & Right Sort */
+.game-shop-app .gz-side-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 16px;
+  width: 100%;
+  margin: 20px 0 28px;
+}
+
+.game-shop-app .game-categories {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-shop-app .game-categories button {
+  padding: 10px 20px;
+  margin: 0;
+  border: 1px solid #2b2b2f;
+  background: #171719;
+  color: #e5e5e5;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.game-shop-app .game-categories button.active,
+.game-shop-app .game-categories button:hover {
+  background: #ff1744;
+  border-color: #ff1744;
+  color: #ffffff;
+  transform: scale(1.03);
+}
+
+.game-shop-app .game-categories button.active {
+  box-shadow: 0 0 14px rgba(255, 23, 68, 0.45);
+}
+
+.game-shop-app .gz-sort-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: #e4e4e7;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.game-shop-app .gz-sort-side select {
+  background-color: #121218;
+  color: #ffffff;
+  border: 1px solid rgba(255, 23, 68, 0.5);
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-shop-app .gz-sort-side select:hover,
+.game-shop-app .gz-sort-side select:focus {
+  border-color: #ff1744;
+  box-shadow: 0 0 12px rgba(255, 23, 68, 0.45);
+}
+
+.game-shop-app .game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.game-shop-app .game-card {
+  background: #121214;
+  border: 1px solid #242428;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  text-align: left;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.game-shop-app .game-card:hover {
+  transform: scale(1.03);
+  border-color: #ff1744;
+  box-shadow: 0 0 18px rgba(255, 23, 68, 0.28), 0 12px 24px rgba(0, 0, 0, 0.75);
+}
+
+.game-shop-app .gz-card-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.game-shop-app .game-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.game-shop-app .game-card:hover img {
+  transform: scale(1.05);
+}
+
+.game-shop-app .gz-card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.game-shop-app .game-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 4px;
+  background: #1f1f24;
+  color: #ffcc33;
+}
+
+.game-shop-app .gz-status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.game-shop-app .gz-pill-discount {
+  background: rgba(255, 23, 68, 0.18);
+  color: #ff6b86;
+  border: 1px solid rgba(255, 23, 68, 0.45);
+}
+
+.game-shop-app .gz-pill-free {
+  background: rgba(74, 222, 128, 0.16);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+.game-shop-app .gz-pill-upcoming {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+}
+
+.game-shop-app .game-card h3 {
+  margin: 10px 0 8px;
+  color: #ffffff;
+}
+
+.game-shop-app .game-price {
+  color: #4ade80;
+  font-weight: bold;
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+/* Discount Old Price with Red Cut Line + New Price */
+.game-shop-app .game-price.gz-discount-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.game-shop-app .gz-red-cut-price {
+  position: relative;
+  display: inline-block;
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.game-shop-app .gz-red-cut-price::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2px;
+  background-color: #ff1744;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.game-shop-app .gz-final-price {
+  color: #4ade80;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.game-shop-app .gz-price-free {
+  color: #4ade80 ;
+}
+
+.game-shop-app .gz-price-upcoming {
+  color: #fbbf24 ;
+  font-size: 13.5px ;
+  font-weight: 600 ;
+}
+
+.game-shop-app .gz-card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.game-shop-app .gz-cart-action-btn {
+  flex: 1;
+}
+
+.game-shop-app .gz-details-btn {
+  background: #16161e ;
+  color: #f3f4f6 ;
+  border: 1px solid rgba(255, 255, 255, 0.16) ;
+  padding: 10px 12px ;
+  font-size: 13px;
+}
+
+.game-shop-app .gz-details-btn:hover {
+  border-color: #ff1744 ;
+  color: #ff4d6d ;
+  background: #1d1d26 ;
+}
+
+.game-shop-app .gz-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 20px;
+  background: #0e0e13;
+  border: 1px solid rgba(255, 23, 68, 0.35);
+  border-radius: 12px;
+}
+
+.game-shop-app .gz-reset-btn {
+  margin-top: 12px;
+  background: #ff1744 ;
+  color: #ffffff ;
+}
+
+/* Quick Details Modal */
+.game-shop-app .gz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 4000;
+}
+
+.game-shop-app .gz-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: #101016;
+  border: 1.5px solid #ff1744;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(255, 23, 68, 0.38);
+}
+
+.game-shop-app .gz-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.75) ;
+  color: #ffffff ;
+  border: 1px solid rgba(255, 255, 255, 0.2) ;
+  border-radius: 999px !;
+  width: 32px;
+  height: 32px;
+  padding: 0 ;
+  font-size: 14px;
+}
+
+.game-shop-app .gz-modal-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.game-shop-app .gz-modal-body {
+  padding: 18px 20px 22px;
+  text-align: left;
+}
+
+.game-shop-app .gz-modal-body h3 {
+  color: #ffffff;
+  margin: 8px 0;
+}
+
+.game-shop-app .gz-modal-desc {
+  color: #d1d5db ;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.game-shop-app .gz-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.game-shop-app .gz-modal-footer .game-price {
+  margin-bottom: 0;
+}
+
+.game-shop-app button {
+  padding: 10px 18px;
+  border: none;
+  background: #1f1f24;
+  color: #ffffff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.game-shop-app button:hover {
+  background: #ff1744;
+}
+
+.game-shop-app .game-cart-section {
+  background: #101012;
+  border-top: 1px solid #222226;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.game-shop-app .game-cart-section h2,
+.game-shop-app .game-cart-section h3 {
+  margin-bottom: 18px;
+  color: #ffffff;
+  width: 100%;
+  max-width: 700px;
+}
+
+.game-shop-app .game-cart-item {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #242428;
+  padding: 14px 0;
+  width: 100%;
+  max-width: 700px;
+  text-align: left;
+}
+
+.game-shop-app .game-cart-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.game-shop-app .game-quantity {
+  padding: 0 12px;
+  font-weight: bold;
+  color: #ffcc33;
+}
+
+.game-shop-app .game-remove {
+  background: #b91c1c;
+  margin-left: 12px;
+}
+
+.game-shop-app .game-checkout {
+  margin-top: 18px;
+  background: #ff1744;
+}
+
+.game-shop-app .game-checkout-section {
+  background: #121214;
+  border-top: 1px solid #242428;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.game-shop-app .game-checkout-section h2,
+.game-shop-app .game-checkout-section h3,
+.game-shop-app .game-checkout-section p {
+  color: #ffffff;
+  width: 100%;
+  max-width: 500px;
+}
+
+.game-shop-app .game-checkout-section p {
+  color: #cccccc;
+  margin-bottom: 12px;
+}
+
+.game-shop-app .game-checkout-section form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.game-shop-app .game-checkout-section input:not([type="radio"]),
+.game-shop-app .game-checkout-section textarea,
+.game-shop-app .game-checkout-section select {
+  padding: 12px;
+  border: 1px solid #323238;
+  background: #1a1a1e;
+  color: #ffffff;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.game-shop-app .game-checkout-section textarea {
+  height: 90px;
+}
+
+.game-shop-app .game-checkout-section label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0;
+  color: #e5e5e5;
+  width: 100%;
+  max-width: 500px;
+}
+
+.game-shop-app .game-checkout-section label input {
+  margin-right: 10px;
+}
+
+.game-shop-app .game-checkout-section button {
+  background: #ff1744;
+  margin-top: 10px;
+}
+
+.game-shop-app .game-success-section {
+  background: #101913;
+  border: 1px solid #1f4d2e;
+  text-align: center;
+  margin-top: 24px;
+  border-radius: 8px;
+}
+
+.game-shop-app .game-success-section h1 {
+  color: #4ade80;
+  font-size: 56px;
+  margin: 0;
+}
+
+.game-shop-app .game-success-section button {
+  background: #ff1744;
+  margin-top: 16px;
+}
+
+@media (max-width: 820px) {
+  .game-shop-app .gz-side-filter-row {
+    flex-wrap: wrap;
+  }
+
+  .game-shop-app .gz-sort-side {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-shop-app .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-shop-app .game-cart-item {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-shop-app .game-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+html,
+body,
+#root,
+main,
+section,
+footer {
+  background-color: #050505 ;
+  margin-top: 0 ;
+}
+
+#about,
+#about + div,
+#about + section,
+#about + footer,
+footer {
+  margin-top: 0 ;
+  padding-top: 0 ;
+  border-top: none ;
+}

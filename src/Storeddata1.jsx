@@ -2,6 +2,11 @@ import React, { useState } from "react";
 import Reactrouter from "./Reactrouter";
 import "./Storeddata1.css";
 
+function isValidGmail(value) {
+  const normalized = String(value || "").trim().toLowerCase();
+  return /^[a-z0-9._%+-]+@gmail\.com$/.test(normalized);
+}
+
 function Storeddata1() {
   const [pg, setPg] = useState("register");
 
@@ -55,17 +60,22 @@ function Storeddata1() {
   // REGISTER
   //==============
   const register = () => {
-    if (
-      name.trim() === "" ||
-      email.trim() === "" ||
-      password.trim() === ""
-    ) {
+    const cleanName = name.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (cleanName === "" || cleanEmail === "" || password.trim() === "") {
       alert("please fill all fields");
       return;
     }
+
+    if (!isValidGmail(cleanEmail)) {
+      alert("Please enter a valid Gmail address (@gmail.com) to register");
+      return;
+    }
+
     const user = {
-      name: name.trim(),
-      email: email.trim(),
+      name: cleanName,
+      email: cleanEmail,
       password: password,
     };
     setActiveSession(user);
@@ -81,24 +91,42 @@ function Storeddata1() {
   // LOGIN
   //===========
   const login = () => {
+    const cleanLoginEmail = loginemail.trim().toLowerCase();
+
+    if (!isValidGmail(cleanLoginEmail)) {
+      alert("Login is allowed only with a valid Gmail address (@gmail.com)");
+      return;
+    }
+
     const storedData = localStorage.getItem("user");
     if (storedData === null) {
       alert("Please register first");
       setPg("register");
       return;
     }
-    const user = JSON.parse(storedData);
 
-    if (
-      loginemail.trim().toLowerCase() ===
-        String(user.email || "").trim().toLowerCase() &&
-      loginpassword === user.password
-    ) {
+    let user;
+    try {
+      user = JSON.parse(storedData);
+    } catch {
+      alert("Stored account data is invalid. Please register again.");
+      setPg("register");
+      return;
+    }
+
+    const storedEmail = String(user?.email || "").trim().toLowerCase();
+    if (!isValidGmail(storedEmail)) {
+      alert("Registered account must use a @gmail.com address. Please register again.");
+      setPg("register");
+      return;
+    }
+
+    if (cleanLoginEmail === storedEmail && loginpassword === user.password) {
       setActiveSession(user);
       alert("Login Successfull");
       setPg("home");
     } else {
-      alert("Invalid email or password");
+      alert("Invalid Gmail or password");
     }
   };
 
@@ -138,7 +166,7 @@ function Storeddata1() {
             className="zoom-box stagger-item stagger-3"
             style={Style.input}
             type="email"
-            placeholder="Enter Email"
+            placeholder="Enter Gmail (@gmail.com)"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -206,7 +234,7 @@ function Storeddata1() {
             className="zoom-box stagger-item stagger-2"
             style={Style.input}
             type="email"
-            placeholder="Enter Email"
+            placeholder="Enter Gmail (@gmail.com)"
             value={loginemail}
             onChange={(e) => setLoginEmail(e.target.value)}
           />

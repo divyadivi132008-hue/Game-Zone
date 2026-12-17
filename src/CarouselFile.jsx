@@ -9,7 +9,7 @@ import WutheringWaves from "./assets/WutheringWaves.jpg";
 
 import vampirTrailer from "./assets/Vampir.mp4";
 import nteTrailer from "./assets/NevernesstoEverness.mp4";
-import lolTrailer from "./assets/Leagueoflegends.mp4";
+import lolTrailer from "./assets/LeagueofLegends.mp4";
 import endfieldTrailer from "./assets/Endfield.mp4";
 import wutheringTrailer from "./assets/WutheringWaves.mp4";
 

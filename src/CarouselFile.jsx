@@ -106,23 +106,34 @@ function CarouselFile({ onDiscoverGame }) {
 
   useEffect(() => {
     setIsTrailerPlaying(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
   }, [activeIndex]);
 
-  useEffect(() => {
+  const startHoverVideo = () => {
+    setIsMediaHovered(true);
     const vid = videoRef.current;
-    if (!isMediaHovered || !currentSlide.trailer || !vid) return;
+    if (!currentSlide.trailer || !vid) return;
 
+    vid.muted = true;
+    vid.playsInline = true;
     vid.currentTime = 0;
-    const playPromise = vid.play();
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise.catch(() => {
-        setIsTrailerPlaying(false);
-      });
+    vid.load();
+
+    const promise = vid.play();
+    if (promise && typeof promise.then === "function") {
+      promise
+        .then(() => setIsTrailerPlaying(true))
+        .catch(() => setIsTrailerPlaying(false));
+    } else {
+      setIsTrailerPlaying(true);
     }
-  }, [isMediaHovered, activeIndex, currentSlide.trailer]);
+  };
 
   const handleMediaMouseEnter = () => {
-    setIsMediaHovered(true);
+    startHoverVideo();
   };
 
   const handleMediaMouseLeave = () => {
@@ -272,7 +283,7 @@ function CarouselFile({ onDiscoverGame }) {
                 height: "100%",
                 objectFit: "cover",
                 objectPosition: currentSlide.position,
-                display: isTrailerPlaying ? "none" : "block",
+                display: isMediaHovered && isTrailerPlaying ? "none" : "block",
                 transform:
                   isMediaHovered && !isTrailerPlaying ? "scale(1.03)" : "scale(1)",
                 transition: "transform 0.35s ease",
@@ -281,25 +292,34 @@ function CarouselFile({ onDiscoverGame }) {
 
             {currentSlide.trailer && (
               <video
-                key={currentSlide.id}
+                key={`${currentSlide.id}-${activeIndex}`}
                 ref={videoRef}
                 src={currentSlide.trailer}
+                poster={currentSlide.image}
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
+                onCanPlay={() => {
+                  if (isMediaHovered && videoRef.current) {
+                    videoRef.current
+                      .play()
+                      .then(() => setIsTrailerPlaying(true))
+                      .catch(() => {});
+                  }
+                }}
                 onPlaying={() => setIsTrailerPlaying(true)}
                 onError={() => setIsTrailerPlaying(false)}
                 style={{
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
-                  display: isTrailerPlaying ? "block" : "none",
+                  display: isMediaHovered && isTrailerPlaying ? "block" : "none",
                 }}
               />
             )}
 
-            {/* Prev / Next Arrows (Arrow only, no container box) */}
+            {/* Prev / Next Arrows */}
             <button
               type="button"
               onClick={(e) => {
@@ -352,7 +372,7 @@ function CarouselFile({ onDiscoverGame }) {
               ›
             </button>
 
-            {/* Centered 5 Slide Dots Only (No container box) */}
+            {/* Centered 5 Slide Dots Only */}
             <div
               style={{
                 position: "absolute",
@@ -387,7 +407,7 @@ function CarouselFile({ onDiscoverGame }) {
             </div>
           </div>
 
-          {/* RIGHT: FEATURED GAME PANEL (Red outline on hover) */}
+          {/* RIGHT: FEATURED GAME PANEL */}
           <div
             onMouseEnter={() => setIsRightPanelHovered(true)}
             onMouseLeave={() => setIsRightPanelHovered(false)}
@@ -441,7 +461,7 @@ function CarouselFile({ onDiscoverGame }) {
                 {currentSlide.description}
               </p>
 
-              {/* Specs Grid (Red outline on item hover) */}
+              {/* Specs Grid */}
               <div
                 style={{
                   display: "grid",

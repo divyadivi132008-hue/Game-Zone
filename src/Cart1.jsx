@@ -471,6 +471,9 @@ function Cart1({
   const [activeGameModal, setActiveGameModal] = useState(null);
   const [playingGameModal, setPlayingGameModal] = useState(null);
 
+  const detailVideoRef = useRef(null);
+  const playVideoRef = useRef(null);
+
   const [giftGame, setGiftGame] = useState(null);
   const [friendName, setFriendName] = useState("");
   const [friendEmail, setFriendEmail] = useState("");
@@ -489,6 +492,34 @@ function Cart1({
       setCategory(selectedCategory);
     }
   }, [selectedCategory]);
+
+  useEffect(() => {
+    if (!activeGameModal) return;
+    const vid = detailVideoRef.current;
+    if (!vid) return;
+
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.load();
+    const promise = vid.play();
+    if (promise && typeof promise.then === "function") {
+      promise.catch(() => {});
+    }
+  }, [activeGameModal]);
+
+  useEffect(() => {
+    if (!playingGameModal) return;
+    const vid = playVideoRef.current;
+    if (!vid) return;
+
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.load();
+    const promise = vid.play();
+    if (promise && typeof promise.then === "function") {
+      promise.catch(() => {});
+    }
+  }, [playingGameModal]);
 
   useEffect(() => {
     const removeGameEverywhere = (game) => {
@@ -587,7 +618,7 @@ function Cart1({
       window.removeEventListener("gz:uninstall-game", onUninstallEvent);
       clearInterval(interval);
     };
-  }, [setLibrary]);
+  });
 
   const filteredGames = games.filter((item) => {
     const matchesCategory = category === "All" || item.category === category;
@@ -1202,7 +1233,8 @@ function Cart1({
             >
               {modalVideo ? (
                 <video
-                  key={modalVideo}
+                  ref={detailVideoRef}
+                  key={`${activeGameModal.id}-${modalVideo}`}
                   src={modalVideo}
                   poster={activeGameModal.image}
                   autoPlay
@@ -1210,6 +1242,7 @@ function Cart1({
                   muted
                   playsInline
                   controls
+                  preload="auto"
                   style={{
                     width: "100%",
                     height: "165px",
@@ -1483,7 +1516,8 @@ function Cart1({
             >
               {activePlayVideo ? (
                 <video
-                  key={activePlayVideo}
+                  ref={playVideoRef}
+                  key={`${playingGameModal.id}-${activePlayVideo}`}
                   src={activePlayVideo}
                   poster={playingGameModal.image}
                   autoPlay
@@ -1491,6 +1525,7 @@ function Cart1({
                   muted
                   playsInline
                   controls
+                  preload="auto"
                   style={{
                     width: "100%",
                     height: "165px",

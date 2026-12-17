@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { FaBell, FaHeart } from "react-icons/fa";
 import "./Nav.css";
 import logoImg from "./assets/logo.png";
 
-import Home from "./Home";
+import CarouselFile from "./CarouselFile";
 import About from "./About";
 import Explore from "./Explore";
 import Contact from "./Contact";
@@ -588,7 +588,7 @@ function Reactrouter() {
     readUserJson("gz_wishlist_games", getActiveUserKey(), [])
   );
 
-  const [pendingPayments, setPendingPayments] = useState([]);
+  const [, setPendingPayments] = useState([]);
   const [activeBuyGame, setActiveBuyGame] = useState(null);
   const [buyForm, setBuyForm] = useState({
     email: "",
@@ -606,7 +606,8 @@ function Reactrouter() {
     const savedFree = readUserJson("gz_library", initialUser, []);
     const combined = [...savedPaid, ...savedFree];
     return combined.filter(
-      (item, idx, arr) => arr.findIndex((x) => String(x.id) === String(item.id)) === idx
+      (item, idx, arr) =>
+        arr.findIndex((x) => String(x.id) === String(item.id)) === idx
     );
   });
 
@@ -1066,14 +1067,7 @@ function Reactrouter() {
       window.removeEventListener("gz:open-details", onDetailsEvent);
       window.removeEventListener("gz:game-details", onDetailsEvent);
     };
-  }, [
-    activeBuyGame,
-    buyPaidSuccess,
-    buyForm,
-    libraryItems,
-    wishlistItems,
-    currentUserKey,
-  ]);
+  });
 
   const preRegNotifs = preRegisteredGames.map((g) => {
     const matched = ALL_GAMES.find((x) => x.id === g.id);
@@ -2455,7 +2449,16 @@ function Reactrouter() {
             element={
               <>
                 <div id="home">
-                  <Home />
+                  <CarouselFile
+                    onDiscoverGame={(gameTitle) => {
+                      const found = ALL_GAMES.find(
+                        (g) =>
+                          g.name.toLowerCase() ===
+                          String(gameTitle || "").toLowerCase()
+                      );
+                      if (found) focusGameCard(found.id);
+                    }}
+                  />
                 </div>
                 <Explore
                   wishlist={wishlistItems}
@@ -2476,6 +2479,7 @@ function Reactrouter() {
               </>
             }
           />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}
     </>
